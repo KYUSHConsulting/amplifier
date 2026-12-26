@@ -90,7 +90,7 @@ ifeq ($(suffix $(SHELL)),.exe)
 	@if "$(VERBOSE)" neq "0" $(call touch,$@/make_print.log)
 	@if exist $(call fix_path,$@/make_print.log) type $(call fix_path,$@/make.log)
 else
-	@$(MAKE) -C $@ $(MAKECMDGOALS) IS_RECURSIVE_MAKE=1 1>$(call fix_path,$@/make.log) $(stderr_redirect_stdout) || \
+	@LC_ALL=C $(MAKE) -C $@ $(MAKECMDGOALS) IS_RECURSIVE_MAKE=1 1>$(call fix_path,$@/make.log) $(stderr_redirect_stdout) || \
 		( \
 			grep -qF "*** No" $(call fix_path,$@/make.log) || ( \
 				echo "\t$@" >> $(call fix_path,$(mkfile_dir)/make_error_dirs.log) ; \

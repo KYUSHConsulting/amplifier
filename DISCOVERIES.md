@@ -210,3 +210,21 @@ clean_prompt = isolate_prompt(user_prompt)
 - Use `parse_llm_json()` for all LLM JSON responses - never use raw `json.loads()`
 - Wrap LLM operations with `retry_with_feedback()` for automatic error recovery
 - Apply `isolate_prompt()` when user content might be confused with instructions
+
+## Recursive Make Fails on Non-English Locales (2026-12-27)
+
+### Issue
+
+`make check` failed on `.smoke_test_data/` before running any checks when the system locale was not English (seen with Polish).
+
+### Root Cause
+
+`tools/makefiles/recursive.mk` skips subdirectories that lack the requested target by searching make's output for `*** No` (from "No rule to make target"). GNU make translates that message, so the search missed it and the skip was treated as a real failure.
+
+### Solution
+
+Run the sub-make with `LC_ALL=C` so its messages are always in English.
+
+### Prevention
+
+Set `LC_ALL=C` on any command whose human-readable output is parsed by a script.
