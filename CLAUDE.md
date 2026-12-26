@@ -225,3 +225,17 @@ When working with documents that contain references:
 4. **Track which articles informed which decisions** for learning
 
 This ensures we build on the full depth of ideas, not just their summaries.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `KYUSHConsulting/amplifier` (never the `microsoft/amplifier` upstream). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root, decision records in `ai_working/decisions/`. See `docs/agents/domain.md`.
