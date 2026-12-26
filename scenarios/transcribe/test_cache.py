@@ -88,8 +88,9 @@ def test_cache_functionality():
         json_output_dir = temp_path / "json_test"
         json_output_dir.mkdir()
 
-        # Update storage to use our test directory
+        # Keep both content and technical artifacts inside the temp directory
         storage.output_dir = json_output_dir
+        storage.data_dir = temp_path / "data_test"
 
         # Create a test audio file
         test_audio = json_output_dir / "test_audio.mp3"
@@ -97,11 +98,12 @@ def test_cache_functionality():
 
         # Save transcript with audio
         output_dir = storage.save(transcript, video_info, test_audio)
+        assert (output_dir / "audio.mp3").exists(), "Audio should be saved in the content directory"
 
-        # Read the JSON file from the actual output directory
+        # JSON is a technical artifact, so it goes to data_dir rather than the content directory
         import json
 
-        json_file = output_dir / "transcript.json"
+        json_file = storage.data_dir / "test_id" / "transcript.json"
         assert json_file.exists(), "JSON file should be created"
 
         with open(json_file) as f:
